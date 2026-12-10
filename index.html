@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Em Shoots</title>
+        <link rel="stylesheet" href="https://unpkg.com/swiper/swiper-bundle.min.css" />
+        <link rel="stylesheet" href="style.css" />
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    </head>
+    <body>
+        <h1 class="title libre-caslon-text-regular">Em Shoots</h1>
+
+        <div class="swiper-container">
+            <div class="swiper-wrapper" id="swiper-wrapper"></div>
+            <div class="swiper-button-prev"></div>
+            <div class="swiper-button-next"></div>
+        </div>
+
+        <div class="bio libre-caslon-text-regular-italic">
+            <p>Em (they/them) is an enthusiastic maker of things that are sometimes knitted, crocheted, or painted. They were born in Jacksonville, Florida (b.1993) and have lived in Brooklyn, New York since graduating from The Cooper Union in 2015.</p>
+            <p>Making is a type of play that brings them calm and temporarily turns down the volume on the world. They are particularly fond of repetitive processes that they can get lost in. Em often finds themself thinking about patterns, hands, how one’s body learns movement, textiles as ancient technology, and crafters as hackers of daily life.</p>
+            <p>When not working in their studio, Em is fortunate to share their love of making with young people as a STEAM and makerspace educator at schools around New York, New York.</p>
+            <p>They also practice analog photography!</p>
+            <p>For art price lists, commissions, trades, or to sign up for a slow newsletter email <a href="mailto:emshoots@proton.me">emshoots@proton.me</a></p>
+            <p>Follow on <a href="https://www.instagram.com/em_shoots_/">Instagram</a> or <a href="https://www.ravelry.com/people/eshoots">Ravelry</a></p>
+
+        </div>
+        <script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
+        <script>
+
+            const imageFiles = [
+                '57670001-Edit.jpg',
+                '23560012.jpg',
+                'basket.side2.jpg',
+                'blanket-edit-web.jpg',
+                'cyano-webs-small.jpg',
+                'FINAL.TURQUIOSE.jpg',
+                'front-detail.jpg',
+                'grid-dog_PRINT-copy.jpg',
+                'grid-home_PRINT-copy_o.jpg',
+                'knot-sampler-final.jpg',
+                'leaf-chromo-web-small.jpg',
+                'mitosis-one.jpg',
+                'mitosis-two-edit-final.jpg',
+                'quilt.final.jpg'
+            ];
+            
+            function loadImages() {
+                const wrapper = document.getElementById('swiper-wrapper');
+                
+                imageFiles.forEach((image, index) => {
+                    const slide = document.createElement('div');
+                    slide.className = 'swiper-slide';
+                    slide.innerHTML = `<img src="./static/${image}" alt="Slide ${index + 1}">`;
+                    wrapper.appendChild(slide);
+                });
+                
+                var swiper = new Swiper('.swiper-container', {
+                    navigation: {
+                        nextEl: '.swiper-button-next',
+                        prevEl: '.swiper-button-prev',
+                    },
+                    loop: true,
+                });
+            }
+            
+            loadImages();
+        </script>
+    </body>
+</html>

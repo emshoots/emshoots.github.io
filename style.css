@@ -1,0 +1,78 @@
+body {
+    text-align: center;
+}
+
+a {
+    color: black;
+}
+
+.title {
+    padding-top: 32px;
+    padding-bottom: 20px;
+}
+
+.bio {
+    color: rgb(126, 161, 137);
+    width: 100%;
+    padding: 0 16px;
+    box-sizing: border-box;
+    margin-bottom: 42px !important;
+}
+
+.swiper-container {
+    position: relative;
+    width: 100%;
+    max-width: 800px;
+    aspect-ratio: 7 / 10;
+    max-height: 600px;
+    overflow: hidden;
+    margin: 0 auto 42px auto;
+}
+
+.swiper-slide {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.swiper-slide img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.swiper-button-next,
+.swiper-button-prev {
+    color: rgb(126, 161, 137);
+}
+
+.libre-caslon-text-regular {
+    font-family: "Libre Caslon Text", serif;
+    font-weight: 400;
+    font-style: normal;
+}
+
+.libre-caslon-text-bold {
+    font-family: "Libre Caslon Text", serif;
+    font-weight: 700;
+    font-style: normal;
+}
+
+.libre-caslon-text-regular-italic {
+    font-family: "Libre Caslon Text", serif;
+    font-weight: 400;
+    font-style: italic;
+}
+
+@media (min-width: 768px) {
+    .swiper-container {
+        aspect-ratio: auto;
+        height: 600px;
+    }
+
+    .bio {
+        width: 800px;
+        margin: 0 auto;
+        padding: 0;
+    }
+}
