@@ -19,9 +19,9 @@
             <div class="swiper-button-next"></div>
         </div>
 
-        <div class="bio libre-caslon-text-regular-italic">
-            <p>Em (they/them) is an enthusiastic maker of things that are sometimes knitted, crocheted, or painted. They were born in Jacksonville, Florida (b.1993) and have lived in Brooklyn, New York since graduating from The Cooper Union in 2015.</p>
-            <p>Making is a type of play that brings them calm and temporarily turns down the volume on the world. They are particularly fond of repetitive processes that they can get lost in. Em often finds themself thinking about patterns, hands, how one’s body learns movement, textiles as ancient technology, and crafters as hackers of daily life.</p>
+        <div class="bio libre-caslon-text-regular-normal">
+            <p>Em (they/them) is an enthusiastic maker of things that are sometimes knitted, crocheted, or painted. They are from Jacksonville, Florida (b. 1993) and have lived in Brooklyn, New York since graduating from The Cooper Union in 2015.</p>
+            <p>Making is a type of play that brings them calm and temporarily turns down the volume on the world. They are particularly fond of repetitive processes that they can get lost in. Em contemplates patterns, hands, how one’s body learns movement, textiles as ancient technology, and crafting as hacking of daily life.</p>
             <p>When not working in their studio, Em is fortunate to share their love of making with young people as a STEAM and makerspace educator at schools around New York, New York.</p>
             <p>They also practice analog photography!</p>
             <p>For art price lists, commissions, trades, or to sign up for a slow newsletter email <a href="mailto:emshoots@proton.me">emshoots@proton.me</a></p>
@@ -31,30 +31,99 @@
         <script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
         <script>
 
-            const imageFiles = [
-                '57670001-Edit.jpg',
-                '23560012.jpg',
-                'basket.side2.jpg',
-                'blanket-edit-web.jpg',
-                'cyano-webs-small.jpg',
-                'FINAL.TURQUIOSE.jpg',
-                'front-detail.jpg',
-                'grid-dog_PRINT-copy.jpg',
-                'grid-home_PRINT-copy_o.jpg',
-                'knot-sampler-final.jpg',
-                'leaf-chromo-web-small.jpg',
-                'mitosis-one.jpg',
-                'mitosis-two-edit-final.jpg',
-                'quilt.final.jpg'
-            ];
+            const slideData = [
+                {
+                    image: 'leaf-chromo-web-small.jpg',
+                    title: 'Trees of Green-Wood Cemetery',
+                    caption: '2025. Leaf chromatography on paper, 48x60"',
+                    alt: 'Trees of Green-Wood Cemetery',
+                },
+                {
+                    image: 'knot-sampler-final.jpg',
+                    title: 'Knot Sampler',
+                    caption: '2022. Watercolor on paper, 22x30"',
+                    alt: 'Knot Sampler',
+                },
+                {
+                    image: 'quilt.final.jpg',
+                    title: 'Untitled',
+                    caption: '2022. Cotton, machine and hand stitching, 50x62"',
+                    alt: 'Untitled',
+                },
+                {
+                    image: 'front-detail.jpg',
+                    title: 'Cyanotype Quilt (detail)',
+                    caption: '2022. Recycled denim, cotton muslin, and cynanotype prints on cotton fabric; machine and hand stitching, 71x16"',
+                    alt: 'Cyanotype Quilt (detail)',
+                },
+                {
+                    image: '57670001-Edit.jpg',
+                    title: 'New York Window',
+                    caption: '2021. Black-and-white silver gelatin print, 12x18"',
+                    alt: 'New York Window',
+                },
+                {
+                    image: 'blanket-edit-web.jpg',
+                    title: 'Untitled',
+                    caption: '2026. Hand crocheted cotton, 48x72"',
+                    alt: 'Untitled',
+                },
+                {
+                    image: 'basket.side2.jpg',
+                    title: 'White Oak Basket (Detail)',
+                    caption: '2021. White oak, natural walnut and bloodroot dye; handwoven, 9x6x11"',
+                    alt: 'White Oak Basket (Detail)',
+                },
+                {
+                    image: 'mitosis-one.jpg',
+                    title: 'Mitosis One',
+                    caption: '2022. Watercolor on paper, 22x30"',
+                    alt: 'Mitosis One',
+                },
+                {
+                    image: 'mitosis-two-edit-final.jpg',
+                    title: 'Mitosis Two',
+                    caption: '2022. Watercolor on paper, 22x30"',
+                    alt: 'Mitosis Two',
+                },
+                {
+                    image: 'cyano-webs-small.jpg',
+                    title: 'Allegory of Venus and Cupid',
+                    caption: '2025. Cyanotype on cotton, 8x10"',
+                    alt: 'Allegory of Venus and Cupid',
+                },
+                {
+                    image: 'FINAL.TURQUIOSE.jpg',
+                    title: 'Turquoise Knot',
+                    caption: '2022. Watercolor on paper, 9x12"',
+                    alt: 'Turquoise Knot',
+                },
+                {
+                    image: 'grid-dog_PRINT-copy.jpg',
+                    title: 'Dog',
+                    caption: '2016. Black-and-white silver gelatin print, 18x24"',
+                    alt: 'Dog',
+                },
+                {
+                    image: '23560012.jpg',
+                    title: 'Untitled',
+                    caption: '2020. Black-and-white silver gelatin print, 8x10"',
+                    alt: 'Untitled',
+                },
+            ]
             
             function loadImages() {
                 const wrapper = document.getElementById('swiper-wrapper');
                 
-                imageFiles.forEach((image, index) => {
+                slideData.forEach((data, index) => {
                     const slide = document.createElement('div');
                     slide.className = 'swiper-slide';
-                    slide.innerHTML = `<img src="./static/${image}" alt="Slide ${index + 1}">`;
+                    slide.innerHTML = `
+                        <div>
+                            <img src="./static/${data.image}" alt="Slide ${index + 1}" alt="${data.alt}">
+                            <p class="caption"><i>${data.title}, </i>${data.caption}</p>
+                        </div>
+                    `;
                     wrapper.appendChild(slide);
                 });
                 
